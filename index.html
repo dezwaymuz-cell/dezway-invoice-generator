@@ -24,17 +24,26 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Screen Preview Styling */
+        /* Responsive Preview Container */
         #invoice-pdf {
-            width: 210mm;
-            min-height: 297mm;
-            margin: 50px auto;
+            width: 100%;
+            max-width: 210mm; /* A4 Width */
+            min-height: 297mm; /* A4 Height */
+            margin: 20px auto;
             background: white;
-            padding: 30mm 25mm;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+            padding: 15mm; /* Default mobile padding */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
             position: relative;
             display: flex;
             flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            #invoice-pdf {
+                margin: 50px auto;
+                padding: 30mm 25mm;
+            }
         }
 
         /* Print Specific Logic */
@@ -53,6 +62,7 @@
             }
             #invoice-pdf {
                 width: 100%;
+                max-width: none;
                 margin: 0;
                 box-shadow: none;
                 padding: 15mm 20mm;
@@ -75,57 +85,60 @@
             color: #64748b;
         }
 
-        .data-text {
-            font-size: 14px;
-            color: #1e293b;
-            font-weight: 500;
-        }
-
         .table-head {
             border-bottom: 2px solid #0f172a;
         }
+
+        /* Custom Scrollbar for the item list on mobile */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
     </style>
 </head>
-<body class="p-4 md:p-12">
+<body class="p-4 md:p-8 lg:p-12">
 
     <!-- Editor UI -->
-    <div class="max-w-4xl mx-auto mb-16 bg-white p-10 rounded-[2rem] shadow-xl border border-slate-200 no-print">
-        <div class="flex items-center gap-5 mb-10 border-b border-slate-100 pb-8">
+    <div class="max-w-4xl mx-auto mb-16 bg-white p-6 md:p-10 rounded-[1.5rem] md:rounded-[2rem] shadow-xl border border-slate-200 no-print">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-10 border-b border-slate-100 pb-8">
             <div class="bg-slate-950 p-4 rounded-2xl text-white shadow-2xl">
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
             </div>
             <div>
-                <h2 class="text-3xl font-black text-slate-950 tracking-tight">Invoice System</h2>
-                <p class="text-slate-500 font-semibold text-sm">Corporate Billing & Documentation Generator</p>
+                <h2 class="text-2xl md:text-3xl font-black text-slate-950 tracking-tight">Invoice System</h2>
+                <p class="text-slate-500 font-semibold text-xs md:text-sm">Corporate Billing & Documentation Generator</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-12">
             <div class="space-y-6">
                 <div>
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block">Project ID</label>
-                    <input type="text" id="projId" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="DEZ-2024-001">
+                    <input type="text" id="projId" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="DEZ-2024-001">
                 </div>
                 <div>
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block">Client Name</label>
-                    <input type="text" id="cliName" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="e.g. Acme Corp Inc.">
+                    <input type="text" id="cliName" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="e.g. Acme Corp Inc.">
                 </div>
             </div>
 
             <div class="space-y-6">
                 <div>
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block">Project Title</label>
-                    <input type="text" id="projTitle" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="Main project name">
+                    <input type="text" id="projTitle" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800" placeholder="Main project name">
                 </div>
                 <div>
                     <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block">Official Date</label>
-                    <input type="date" id="invDate" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800">
+                    <input type="date" id="invDate" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800">
                 </div>
             </div>
 
             <div class="md:col-span-2">
                 <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 block">Executive Summary</label>
-                <textarea id="projDesc" class="w-full px-4 py-3.5 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800 h-32" placeholder="Summary of services rendered..."></textarea>
+                <textarea id="projDesc" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-4 focus:ring-slate-100 focus:border-slate-900 outline-none transition-all font-semibold text-slate-800 h-32 resize-none" placeholder="Summary of services rendered..."></textarea>
             </div>
         </div>
 
@@ -134,14 +147,14 @@
                 Financial Line Items
                 <span class="h-px flex-1 bg-slate-100"></span>
             </h3>
-            <div id="itemsList" class="space-y-4"></div>
+            <div id="itemsList" class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar"></div>
             <button onclick="addItem()" class="mt-8 flex items-center gap-2 text-slate-950 font-black hover:bg-slate-50 px-6 py-3 rounded-2xl transition-all border-2 border-slate-900 border-dashed">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Add Line Item
             </button>
         </div>
 
-        <button onclick="window.print()" class="w-full bg-slate-950 hover:bg-black text-white font-black py-6 rounded-[1.5rem] shadow-2xl transition-all flex items-center justify-center gap-4 group text-lg">
+        <button onclick="window.print()" class="w-full bg-slate-950 hover:bg-black text-white font-black py-4 md:py-6 rounded-[1.2rem] md:rounded-[1.5rem] shadow-2xl transition-all flex items-center justify-center gap-4 group text-base md:text-lg">
             <svg class="group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Print Professional Document
         </button>
@@ -150,20 +163,20 @@
     <!-- PREVIEW DOCUMENT (CANVAS) -->
     <div id="invoice-pdf">
         <!-- Top Branding -->
-        <div class="flex justify-between items-start mb-16">
+        <div class="flex flex-col sm:flex-row justify-between items-start gap-8 mb-16">
             <div class="flex flex-col">
                 <div id="pdfLogoContainer" class="mb-4">
-                    <img src="logo.png" alt="Dezway Logo" class="h-12 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('fallbackBranding').classList.remove('hidden');">
-                    <div id="fallbackBranding" class="hidden font-black text-3xl text-slate-950 tracking-tighter uppercase">DEZWAY</div>
+                    <img src="logo.png" alt="Dezway Logo" class="h-20 w-auto object-contain" onerror="this.style.display='none'; document.getElementById('fallbackBranding').classList.remove('hidden');">
+                    <div id="fallbackBranding" class="hidden font-black text-4xl text-slate-950 tracking-tighter uppercase">DEZWAY</div>
                 </div>
                 <div class="mt-2">
                     <p class="text-[10px] text-slate-400 font-extrabold tracking-[0.3em] uppercase mb-1">Creative Agency</p>
-                    <p class="text-[11px] text-slate-500 font-medium max-w-[240px] leading-relaxed italic">
+                    <p class="text-[11px] text-slate-500 font-medium max-w-[280px] leading-relaxed italic">
                         Leading the future of digital marketing through innovation and high-end creative strategy.
                     </p>
                 </div>
             </div>
-            <div class="text-right">
+            <div class="text-left sm:text-right w-full sm:w-auto">
                 <div class="inline-block bg-slate-950 text-white px-5 py-2 rounded-lg font-black text-[10px] tracking-[0.3em] uppercase mb-6 shadow-lg">
                     Project Invoice
                 </div>
@@ -175,7 +188,7 @@
         </div>
 
         <!-- Address & Date Section -->
-        <div class="grid grid-cols-3 gap-8 mb-16 pb-12 border-b border-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 pb-12 border-b border-slate-100">
             <div>
                 <span class="heading-label block mb-4">Bill To</span>
                 <p id="displayCliName" class="text-lg font-black text-slate-950 leading-tight">Client Name</p>
@@ -183,10 +196,10 @@
             </div>
             <div>
                 <span class="heading-label block mb-4">Issued By</span>
-                <p class="text-sm font-black text-slate-950">Dezway Creative</p>
+                <p class="text-sm font-black text-slate-950">Dezway Creative Co.</p>
                 <p class="text-xs font-semibold text-slate-500 mt-1 italic">Digital Delivery Dept.</p>
             </div>
-            <div class="text-right">
+            <div class="text-left sm:text-right">
                 <span class="heading-label block mb-4">Date Issued</span>
                 <p id="displayDate" class="text-sm font-black text-slate-950">March 11, 2024</p>
                 <p class="text-[10px] font-bold text-slate-400 mt-1 uppercase tracking-widest">Immediate Release</p>
@@ -196,7 +209,7 @@
         <!-- Project Executive Summary -->
         <div class="mb-16">
             <span class="heading-label block mb-4">Project Overview</span>
-            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 border-l-[6px] border-l-slate-950">
+            <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl md:rounded-3xl border border-slate-100 border-l-[6px] border-l-slate-950">
                 <p id="displayProjDesc" class="text-sm text-slate-700 leading-relaxed font-medium whitespace-pre-wrap italic">
                     Summary of work completed across the specified period...
                 </p>
@@ -204,8 +217,8 @@
         </div>
 
         <!-- Professional Table -->
-        <div class="mb-16">
-            <table class="w-full text-left">
+        <div class="mb-16 overflow-x-auto">
+            <table class="w-full text-left min-w-[500px]">
                 <thead>
                     <tr class="table-head">
                         <th class="pb-5 heading-label w-3/5">Professional Service/Deliverable</th>
@@ -223,12 +236,12 @@
         <!-- Totals Section -->
         <div class="mt-auto keep-together">
             <div class="flex flex-col md:flex-row justify-end items-end gap-12 border-t-4 border-slate-950 pt-12">
-                <div class="w-full md:w-80 space-y-4">
+                <div class="w-full sm:w-80 space-y-4">
                     <div class="flex justify-between items-center px-4">
                         <span class="heading-label">Subtotal</span>
                         <span id="displaySubtotal" class="text-base font-bold text-slate-500 font-mono">$0.00</span>
                     </div>
-                    <div class="flex justify-between items-center bg-slate-950 text-white p-6 rounded-[2rem] shadow-2xl">
+                    <div class="flex justify-between items-center bg-slate-950 text-white p-6 rounded-2xl md:rounded-[2rem] shadow-2xl">
                         <span class="text-xs font-black uppercase tracking-[0.4em]">Final Total</span>
                         <span id="displayTotal" class="text-2xl font-black font-mono tracking-tighter">$0.00</span>
                     </div>
@@ -236,21 +249,21 @@
             </div>
 
             <!-- Enhanced Footer Info -->
-            <div class="mt-20 grid grid-cols-3 gap-8 pt-10 border-t border-slate-100">
-                <div class="col-span-2">
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 border-t border-slate-100">
+                <div class="md:col-span-2">
                     <span class="heading-label block mb-3">About Dezway</span>
                     <p class="text-[11px] leading-relaxed text-slate-400 font-medium text-justify">
                         Dezway is a market-leading creative powerhouse providing innovative marketing solutions. We specialize in digital transformation, high-impact branding, and social media ecosystems. Our commitment to quality and architectural design excellence empowers global brands to maintain a dominant market presence through smart, data-driven visuals.
                     </p>
                 </div>
-                <div class="text-right flex flex-col justify-end">
+                <div class="text-left md:text-right flex flex-col justify-end">
                     <p class="text-[10px] font-black text-slate-950 uppercase tracking-widest">Connect with us</p>
                     <p class="text-[10px] font-bold text-slate-400 mt-1">team@dezway.com</p>
-                    <!-- <p class="text-[10px] font-bold text-slate-400 mt-0.5">www.dezway.com</p> -->
+                    <p class="text-[10px] font-bold text-slate-400 mt-0.5">www.dezway.com</p>
                 </div>
             </div>
             
-            <div class="mt-10 text-center text-[9px] text-slate-300 font-black uppercase tracking-[0.8em]">
+            <div class="mt-10 text-center text-[9px] text-slate-300 font-black uppercase tracking-[0.5em] md:tracking-[0.8em]">
                 Excellence in Digital Innovation
             </div>
         </div>
@@ -288,13 +301,13 @@
         function renderEditorItems() {
             const container = document.getElementById('itemsList');
             container.innerHTML = items.map(item => `
-                <div class="flex flex-col md:flex-row gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <input type="text" value="${item.name}" oninput="updateItem(${item.id}, 'name', this.value)" class="flex-1 px-4 py-3 border border-slate-200 rounded-xl bg-white text-sm font-bold text-slate-800" placeholder="Service description">
-                    <div class="flex gap-3 w-full md:w-auto">
-                        <input type="number" value="${item.qty}" oninput="updateItem(${item.id}, 'qty', this.value)" class="w-20 px-3 py-3 border border-slate-200 rounded-xl bg-white text-sm text-center font-black" placeholder="Qty">
-                        <input type="number" value="${item.rate}" oninput="updateItem(${item.id}, 'rate', this.value)" class="w-32 px-3 py-3 border border-slate-200 rounded-xl bg-white text-sm text-right font-black" placeholder="Rate">
-                        <button onclick="removeItem(${item.id})" class="p-3 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                <div class="flex flex-col sm:flex-row gap-4 items-center bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <input type="text" value="${item.name}" oninput="updateItem(${item.id}, 'name', this.value)" class="flex-1 w-full px-4 py-3 border border-slate-200 rounded-xl bg-white text-sm font-bold text-slate-800" placeholder="Service description">
+                    <div class="flex gap-3 w-full sm:w-auto items-center">
+                        <input type="number" value="${item.qty}" oninput="updateItem(${item.id}, 'qty', this.value)" class="w-16 px-2 py-3 border border-slate-200 rounded-xl bg-white text-sm text-center font-black" placeholder="Qty">
+                        <input type="number" value="${item.rate}" oninput="updateItem(${item.id}, 'rate', this.value)" class="w-24 px-2 py-3 border border-slate-200 rounded-xl bg-white text-sm text-right font-black" placeholder="Rate">
+                        <button onclick="removeItem(${item.id})" class="p-2 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
                         </button>
                     </div>
                 </div>
@@ -321,12 +334,12 @@
                 total += sub;
                 return `
                     <tr>
-                        <td class="py-8 pr-6">
-                            <span class="text-sm font-extrabold text-slate-900 block tracking-tight">${item.name || 'Professional Service Entry'}</span>
+                        <td class="py-6 md:py-8 pr-4 md:pr-6">
+                            <span class="text-xs md:text-sm font-extrabold text-slate-900 block tracking-tight">${item.name || 'Professional Service Entry'}</span>
                         </td>
-                        <td class="py-8 text-xs text-slate-500 text-center font-black">${item.qty}</td>
-                        <td class="py-8 text-xs text-slate-500 text-right font-bold">$${item.rate.toLocaleString()}</td>
-                        <td class="py-8 text-base font-black text-slate-950 text-right font-mono tracking-tighter">$${sub.toLocaleString()}</td>
+                        <td class="py-6 md:py-8 text-[10px] md:text-xs text-slate-500 text-center font-black">${item.qty}</td>
+                        <td class="py-6 md:py-8 text-[10px] md:text-xs text-slate-500 text-right font-bold">$${item.rate.toLocaleString()}</td>
+                        <td class="py-6 md:py-8 text-sm md:text-base font-black text-slate-950 text-right font-mono tracking-tighter">$${sub.toLocaleString()}</td>
                     </tr>
                 `;
             }).join('');
